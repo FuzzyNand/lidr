@@ -1,0 +1,33 @@
+{
+  "grammars": [
+    {
+      "name": "lidr",
+      "camelcase": "Lidr",
+      "scope": "source.lidr",
+      "file-types": [
+        "lidr"
+      ],
+      "injection-regex": "^lidr$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "Apache-2.0",
+    "description": "LIDR grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "void"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/your-repo/lidr"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": false,
+    "python": false,
+    "rust": true,
+    "swift": false
+  }
+}

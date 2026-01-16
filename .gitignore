@@ -1,0 +1,11 @@
+target/
+*.db
+*.jpg
+*.jpeg
+*.png
+*.svg
+*.ico
+*.bin
+.env
+lidr-lsp
+node_modules/

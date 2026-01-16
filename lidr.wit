@@ -1,0 +1,141 @@
+package lidr:plugin-api;
+
+
+
+world plugin {
+    import api;
+    
+    
+    export transform: func();
+
+    
+    export validate: func();
+}
+
+
+interface api {
+    
+    type val-id = u32;
+    type stmt-id = u32;
+    type str-id = u32;
+    type hash-id = u32;
+    type ver-id = u32;
+    type path-id = u32;
+    type secret-id = u32;
+    type int-id = u32;
+    type float-id = u32;
+    type block-id = u32;
+    type list-id = u32;
+    type rel-id = u32;
+    type export-id = u32;
+    type pipeline-id = u32;
+    type macro-def-id = u32;
+    type macro-call-id = u32;
+    type ref-id = u32;
+    
+    
+    
+    
+    log: func(msg-ptr: u32, msg-len: u32);
+    
+    
+    report-error: func(code: u8, location-idx: u32, arg: u64);
+    
+    
+    
+    record counts {
+        val-count: u32,
+        def-count: u32,
+        list-count: u32,
+        rel-count: u32,
+        block-count: u32,
+        macro-count: u32,
+    }
+    get-counts: func(out-ptr: u32);
+    
+    
+    
+    
+    
+    create-str: func(ptr: u32, len: u32) -> str-id;
+    get-str-len: func(id: str-id) -> u32;
+    read-str: func(id: str-id, out-ptr: u32);
+    
+    
+    create-path: func(ptr: u32, len: u32) -> path-id;
+    get-path-len: func(id: path-id) -> u32;
+    read-path: func(id: path-id, out-ptr: u32);
+
+    
+    create-secret: func(ptr: u32, len: u32) -> secret-id;
+    get-secret-len: func(id: secret-id) -> u32;
+    
+    read-secret: func(id: secret-id, out-ptr: u32);
+
+    
+    
+    
+    
+    
+    create-val: func(tag: u8, data: u64) -> val-id;
+    
+    get-val-tag: func(id: val-id) -> u8;
+    get-val-data: func(id: val-id) -> u64;
+    
+    set-val-tag: func(id: val-id, tag: u8);
+    set-val-data: func(id: val-id, data: u64);
+    
+    
+    
+    add-def: func(key: str-id, type-hint: str-id, is-const: bool, body: val-id) -> stmt-id;
+    
+    get-def-key: func(id: def-id) -> str-id;
+    get-def-type: func(id: def-id) -> str-id;
+    get-def-body: func(id: def-id) -> val-id;
+    get-def-flags: func(id: def-id) -> u8;
+    
+    set-def-key: func(id: def-id, key: str-id);
+    set-def-type: func(id: def-id, type-hint: str-id);
+    set-def-body: func(id: def-id, body: val-id);
+    set-def-flags: func(id: def-id, flags: u8);
+    
+    
+    
+    
+    add-list: func(key: str-id, type-hint: str-id, items-ptr: u32, items-len: u32) -> stmt-id;
+    
+    get-list-key: func(id: list-id) -> str-id;
+    get-list-type: func(id: list-id) -> str-id;
+    get-list-len: func(id: list-id) -> u32;
+    get-list-item: func(id: list-id, index: u32) -> val-id;
+    
+    set-list-key: func(id: list-id, key: str-id);
+    set-list-type: func(id: list-id, type-hint: str-id);
+    
+    
+    
+    
+    
+    add-block: func(stmts-ptr: u32, stmts-len: u32) -> val-id;
+    
+    get-block-len: func(id: block-id) -> u32;
+    get-block-stmt: func(id: block-id, index: u32) -> stmt-id;
+    
+    
+    record stmt-info {
+        kind: u8,
+        index: u32,
+    }
+    get-stmt-info: func(id: stmt-id) -> stmt-info;
+    
+    
+    set-stmt-info: func(id: stmt-id, kind: u8, index: u32);
+    
+    
+    
+    
+    add-ref: func(segments-ptr: u32, segments-len: u32) -> val-id;
+    
+    get-ref-len: func(id: val-id) -> u32; 
+    get-ref-item: func(id: val-id, index: u32) -> str-id;
+}
